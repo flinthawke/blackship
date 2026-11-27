@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바다메일 | Blackship Treasure</title>
+  <meta name="description" content="블랙쉽 선장 플린트호크가 이미지와 함께 띄운 바다메일입니다.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:site_name" content="Blackship">
+  <meta property="og:title" content="바다메일 | Blackship Treasure">
+  <meta property="og:description" content="블랙쉽 선장 플린트호크가 이미지와 함께 띄운 바다메일입니다.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ko" href="https://flinthawke.github.io/blackship/badamail-20260704-212449.html">
+  <link rel="alternate" hreflang="en" href="https://blackship.kr/en/badamail/badamail-20260704-212449.html">
+  <link rel="alternate" hreflang="x-default" href="https://flinthawke.github.io/blackship/badamail-20260704-212449.html">
+  <link rel="icon" href="https://blackship.kr/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://blackship.kr/style.css?v=b261b72fe7e7">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="https://blackship.kr/index.html">Blackship</a>
+    <nav class="nav">
+
+      <a href="https://blackship.kr/index.html">홈</a>
+      <a href="https://blackship.kr/journey/index.html">🧭 여행기</a>
+      <a href="https://blackship.kr/treasure/index.html">💎 보물창고</a>
+      <a class="mobile-optional" href="https://blackship.kr/shield/index.html">🛡️ 보호막</a>
+      <a class="mobile-optional" href="https://blackship.kr/toolbox/index.html">🧰 공구함</a>
+      <a href="https://flinthawke.github.io/blackship/index.html">⚓ 바다메일</a>
+      <a href="https://blackship.kr/about/index.html">소개</a>
+    </nav>
+  </header>
+
+  <main>
+    
+    <h1>바다메일</h1>
+    <article class="badamail-post">
+      <div class="badamail-date">2026-07-04 21:24:49</div>
+      <p>저리 가~ 나 우는 거 아니야, 생각 중이야!<br><img src="https://flinthawke.github.io/blackship/images/2.png" alt="2"></p>
+      <p><a class="badamail-link" href="https://flinthawke.github.io/blackship/index.html">바다메일로 돌아가기</a></p>
+    </article>
+    
+  </main>
+
+  <footer class="site-footer">
+    <p>⚓ Blackship — 끝나지 않는 항해</p>
+    <p>© 2026 Blackship. All rights reserved.</p>
+  </footer>
+  <img class="visitor-counter-tracker" src="https://hits.sh/blackship.kr.svg?label=visitors&amp;color=000000&amp;labelColor=000000" alt="" width="1" height="1" aria-hidden="true">
+  <script>
+  (function () {
+    const header = document.querySelector('.site-header');
+    const mobile = matchMedia('(max-width: 768px) and (hover: none) and (pointer: coarse)');
+    let inverted = false;
+    try { inverted = sessionStorage.getItem('blackship-secret-menu') === '1'; } catch (err) {}
+    function apply() {
+      document.body.classList.toggle('show-pc-menu', mobile.matches && inverted);
+      document.body.classList.toggle('show-mobile-menu', !mobile.matches && inverted);
+    }
+    function flip() {
+      inverted = !inverted;
+      apply();
+      try { sessionStorage.setItem('blackship-secret-menu', inverted ? '1' : '0'); } catch (err) {}
+    }
+    apply();
+    mobile.addEventListener('change', apply);
+    let clicks = 0, lastClick = 0;
+    let motionEnabled = false;
+    let lastMotion = 0, lastShake = 0, shakes = 0, cooldown = 0;
+    function motion(event) {
+      if (!mobile.matches) return;
+      const a = event.acceleration;
+      if (!a || ![a.x, a.y, a.z].every(Number.isFinite)) return;
+      const now = performance.now();
+      if (now < cooldown || Math.hypot(a.x, a.y, a.z) < 10 || now - lastMotion < 180) return;
+      lastMotion = now;
+      shakes = now - lastShake > 900 ? 1 : shakes + 1;
+      lastShake = now;
+      if (shakes >= 3) { shakes = 0; cooldown = now + 1800; window.alert('🐦 갈매기: 야! 배 멀미 나잖아! 그만 흔들어!'); }
+    }
+    function enableMotion() {
+      if (!motionEnabled) {
+        window.addEventListener('devicemotion', motion);
+        motionEnabled = true;
+      }
+    }
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') enableMotion();
+    if (header) header.addEventListener('click', function (event) {
+      if (event.target.closest('a, button, input, label')) return;
+      const now = performance.now();
+      clicks = now - lastClick > 650 ? 1 : clicks + 1;
+      lastClick = now;
+      if (clicks !== 7) return;
+      clicks = 0;
+      flip();
+    });
+    let permissionRequested = false;
+    if (header) header.addEventListener('click', function (event) {
+      if (!mobile.matches || motionEnabled || permissionRequested || event.target.closest('a, button, input, label')) return;
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        permissionRequested = true;
+        DeviceMotionEvent.requestPermission().then(function (permission) {
+          if (permission === 'granted') enableMotion();
+        }).catch(function () {});
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
